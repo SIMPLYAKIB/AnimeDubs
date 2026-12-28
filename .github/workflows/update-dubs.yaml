@@ -1,4 +1,4 @@
-name: UpdateDubs
+name: Update Dubs
 
 on:
   schedule:
