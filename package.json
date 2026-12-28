@@ -1,0 +1,25 @@
+{
+  "name": "animedubs",
+  "version": "1.0.0",
+  "main": "update-dubs.js",
+  "type": "module",
+  "description": "Automated anime dub availability database by SIMPLYAKIB. Runs GitHub Actions workflow every 15 minutes to merge conflict-free anime dub sources using SIMPLYAKIB/AnimeMappings and saves clean JSON files in data/.",
+  "author": "SIMPLYAKIB",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SIMPLYAKIB/AnimeDubs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SIMPLYAKIB/AnimeDubs/issues"
+  },
+  "homepage": "https://github.com/SIMPLYAKIB/AnimeDubs#readme",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --input-type=module -e 'import Http from \"http\"; const Port = Number(process.env.PORT) || 3000; Http.createServer((_Req, Res) => { Res.writeHead(200, {\"Content-Type\": \"text/plain; charset=utf-8\"}); Res.end(\"AnimeDubs GitHub workflow repository (no UI or online API).\\n\"); }).listen(Port, \"0.0.0.0\", () => console.log(\"Listening on \" + Port));'",
+    "UpdateDubs": "node update-dubs.js"
+  },
+  "keywords": ["anime", "dub", "dubs", "animedubs", "multi-language", "anilist", "mal", "automation"]
+}

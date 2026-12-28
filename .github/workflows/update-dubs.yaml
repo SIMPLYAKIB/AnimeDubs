@@ -1,0 +1,59 @@
+name: UpdateDubs
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # Runs automatically every 15 minutes
+  workflow_dispatch: # Also lets you run it manually anytime
+
+permissions:
+  contents: write
+
+concurrency:
+  group: UpdateDubs
+  cancel-in-progress: false
+
+jobs:
+  UpdateDubs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Update language dub files
+        run: pnpm run UpdateDubs
+
+      - name: Commit and push changed files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+          git add data/
+
+          if git diff --cached --quiet; then
+            echo "No changes found, skipping commit."
+            exit 0
+          fi
+
+          Title="Updated AnimeDubs"
+          if [ -f changes.txt ] && [ -s changes.txt ]; then
+            git commit -m "$Title" -m "$(cat changes.txt)"
+          else
+            git commit -m "$Title"
+          fi
+
+          git pull --rebase && git push

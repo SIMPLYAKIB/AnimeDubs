@@ -1,0 +1,869 @@
+[
+  {
+    "AniListId": 1,
+    "MyAnimeListId": 1
+  },
+  {
+    "AniListId": 5,
+    "MyAnimeListId": 5
+  },
+  {
+    "AniListId": 6,
+    "MyAnimeListId": 6
+  },
+  {
+    "AniListId": 16,
+    "MyAnimeListId": 16
+  },
+  {
+    "AniListId": 20,
+    "MyAnimeListId": 20
+  },
+  {
+    "AniListId": 27,
+    "MyAnimeListId": 27
+  },
+  {
+    "AniListId": 43,
+    "MyAnimeListId": 43
+  },
+  {
+    "AniListId": 47,
+    "MyAnimeListId": 47
+  },
+  {
+    "AniListId": 54,
+    "MyAnimeListId": 54
+  },
+  {
+    "AniListId": 58,
+    "MyAnimeListId": 58
+  },
+  {
+    "AniListId": 60,
+    "MyAnimeListId": 60
+  },
+  {
+    "AniListId": 71,
+    "MyAnimeListId": 71
+  },
+  {
+    "AniListId": 72,
+    "MyAnimeListId": 72
+  },
+  {
+    "AniListId": 121,
+    "MyAnimeListId": 121
+  },
+  {
+    "AniListId": 150,
+    "MyAnimeListId": 150
+  },
+  {
+    "AniListId": 154,
+    "MyAnimeListId": 154
+  },
+  {
+    "AniListId": 164,
+    "MyAnimeListId": 164
+  },
+  {
+    "AniListId": 199,
+    "MyAnimeListId": 199
+  },
+  {
+    "AniListId": 223,
+    "MyAnimeListId": 223
+  },
+  {
+    "AniListId": 225,
+    "MyAnimeListId": 225
+  },
+  {
+    "AniListId": 226,
+    "MyAnimeListId": 226
+  },
+  {
+    "AniListId": 235,
+    "MyAnimeListId": 235
+  },
+  {
+    "AniListId": 239,
+    "MyAnimeListId": 239
+  },
+  {
+    "AniListId": 249,
+    "MyAnimeListId": 249
+  },
+  {
+    "AniListId": 269,
+    "MyAnimeListId": 269
+  },
+  {
+    "AniListId": 270,
+    "MyAnimeListId": 270
+  },
+  {
+    "AniListId": 274,
+    "MyAnimeListId": 274
+  },
+  {
+    "AniListId": 288,
+    "MyAnimeListId": 288
+  },
+  {
+    "AniListId": 392,
+    "MyAnimeListId": 392
+  },
+  {
+    "AniListId": 415,
+    "MyAnimeListId": 415
+  },
+  {
+    "AniListId": 427,
+    "MyAnimeListId": 427
+  },
+  {
+    "AniListId": 428,
+    "MyAnimeListId": 428
+  },
+  {
+    "AniListId": 429,
+    "MyAnimeListId": 429
+  },
+  {
+    "AniListId": 430,
+    "MyAnimeListId": 430
+  },
+  {
+    "AniListId": 431,
+    "MyAnimeListId": 431
+  },
+  {
+    "AniListId": 437,
+    "MyAnimeListId": 437
+  },
+  {
+    "AniListId": 449,
+    "MyAnimeListId": 449
+  },
+  {
+    "AniListId": 450,
+    "MyAnimeListId": 450
+  },
+  {
+    "AniListId": 451,
+    "MyAnimeListId": 451
+  },
+  {
+    "AniListId": 452,
+    "MyAnimeListId": 452
+  },
+  {
+    "AniListId": 467,
+    "MyAnimeListId": 467
+  },
+  {
+    "AniListId": 481,
+    "MyAnimeListId": 481
+  },
+  {
+    "AniListId": 482,
+    "MyAnimeListId": 482
+  },
+  {
+    "AniListId": 512,
+    "MyAnimeListId": 512
+  },
+  {
+    "AniListId": 513,
+    "MyAnimeListId": 513
+  },
+  {
+    "AniListId": 522,
+    "MyAnimeListId": 522
+  },
+  {
+    "AniListId": 523,
+    "MyAnimeListId": 523
+  },
+  {
+    "AniListId": 527,
+    "MyAnimeListId": 527
+  },
+  {
+    "AniListId": 528,
+    "MyAnimeListId": 528
+  },
+  {
+    "AniListId": 530,
+    "MyAnimeListId": 530
+  },
+  {
+    "AniListId": 531,
+    "MyAnimeListId": 531
+  },
+  {
+    "AniListId": 532,
+    "MyAnimeListId": 532
+  },
+  {
+    "AniListId": 534,
+    "MyAnimeListId": 534
+  },
+  {
+    "AniListId": 535,
+    "MyAnimeListId": 535
+  },
+  {
+    "AniListId": 543,
+    "MyAnimeListId": 543
+  },
+  {
+    "AniListId": 552,
+    "MyAnimeListId": 552
+  },
+  {
+    "AniListId": 561,
+    "MyAnimeListId": 561
+  },
+  {
+    "AniListId": 565,
+    "MyAnimeListId": 565
+  },
+  {
+    "AniListId": 572,
+    "MyAnimeListId": 572
+  },
+  {
+    "AniListId": 578,
+    "MyAnimeListId": 578
+  },
+  {
+    "AniListId": 585,
+    "MyAnimeListId": 585
+  },
+  {
+    "AniListId": 597,
+    "MyAnimeListId": 597
+  },
+  {
+    "AniListId": 617,
+    "MyAnimeListId": 617
+  },
+  {
+    "AniListId": 644,
+    "MyAnimeListId": 644
+  },
+  {
+    "AniListId": 687,
+    "MyAnimeListId": 687
+  },
+  {
+    "AniListId": 740,
+    "MyAnimeListId": 740
+  },
+  {
+    "AniListId": 743,
+    "MyAnimeListId": 743
+  },
+  {
+    "AniListId": 759,
+    "MyAnimeListId": 759
+  },
+  {
+    "AniListId": 779,
+    "MyAnimeListId": 779
+  },
+  {
+    "AniListId": 801,
+    "MyAnimeListId": 801
+  },
+  {
+    "AniListId": 813,
+    "MyAnimeListId": 813
+  },
+  {
+    "AniListId": 874,
+    "MyAnimeListId": 874
+  },
+  {
+    "AniListId": 877,
+    "MyAnimeListId": 877
+  },
+  {
+    "AniListId": 979,
+    "MyAnimeListId": 979
+  },
+  {
+    "AniListId": 987,
+    "MyAnimeListId": 987
+  },
+  {
+    "AniListId": 1029,
+    "MyAnimeListId": 1029
+  },
+  {
+    "AniListId": 1117,
+    "MyAnimeListId": 1117
+  },
+  {
+    "AniListId": 1118,
+    "MyAnimeListId": 1118
+  },
+  {
+    "AniListId": 1119,
+    "MyAnimeListId": 1119
+  },
+  {
+    "AniListId": 1132,
+    "MyAnimeListId": 1132
+  },
+  {
+    "AniListId": 1142,
+    "MyAnimeListId": 1142
+  },
+  {
+    "AniListId": 1172,
+    "MyAnimeListId": 1172
+  },
+  {
+    "AniListId": 1212,
+    "MyAnimeListId": 1212
+  },
+  {
+    "AniListId": 1239,
+    "MyAnimeListId": 1239
+  },
+  {
+    "AniListId": 1261,
+    "MyAnimeListId": 1261
+  },
+  {
+    "AniListId": 1281,
+    "MyAnimeListId": 1281
+  },
+  {
+    "AniListId": 1292,
+    "MyAnimeListId": 1292
+  },
+  {
+    "AniListId": 1375,
+    "MyAnimeListId": 1375
+  },
+  {
+    "AniListId": 1380,
+    "MyAnimeListId": 1380
+  },
+  {
+    "AniListId": 1430,
+    "MyAnimeListId": 1430
+  },
+  {
+    "AniListId": 1482,
+    "MyAnimeListId": 1482
+  },
+  {
+    "AniListId": 1501,
+    "MyAnimeListId": 1501
+  },
+  {
+    "AniListId": 1516,
+    "MyAnimeListId": 1516
+  },
+  {
+    "AniListId": 1535,
+    "MyAnimeListId": 1535
+  },
+  {
+    "AniListId": 1564,
+    "MyAnimeListId": 1564
+  },
+  {
+    "AniListId": 1565,
+    "MyAnimeListId": 1565
+  },
+  {
+    "AniListId": 1614,
+    "MyAnimeListId": 1614
+  },
+  {
+    "AniListId": 1668,
+    "MyAnimeListId": 1668
+  },
+  {
+    "AniListId": 1675,
+    "MyAnimeListId": 1675
+  },
+  {
+    "AniListId": 1685,
+    "MyAnimeListId": 1685
+  },
+  {
+    "AniListId": 1686,
+    "MyAnimeListId": 1686
+  },
+  {
+    "AniListId": 1698,
+    "MyAnimeListId": 1698
+  },
+  {
+    "AniListId": 1699,
+    "MyAnimeListId": 1699
+  },
+  {
+    "AniListId": 1709,
+    "MyAnimeListId": 1709
+  },
+  {
+    "AniListId": 1710,
+    "MyAnimeListId": 1710
+  },
+  {
+    "AniListId": 1726,
+    "MyAnimeListId": 1726
+  },
+  {
+    "AniListId": 1816,
+    "MyAnimeListId": 1816
+  },
+  {
+    "AniListId": 1826,
+    "MyAnimeListId": 1826
+  },
+  {
+    "AniListId": 1829,
+    "MyAnimeListId": 1829
+  },
+  {
+    "AniListId": 1894,
+    "MyAnimeListId": 1894
+  },
+  {
+    "AniListId": 1943,
+    "MyAnimeListId": 1943
+  },
+  {
+    "AniListId": 1972,
+    "MyAnimeListId": 1972
+  },
+  {
+    "AniListId": 2034,
+    "MyAnimeListId": 2034
+  },
+  {
+    "AniListId": 2108,
+    "MyAnimeListId": 2108
+  },
+  {
+    "AniListId": 2116,
+    "MyAnimeListId": 2116
+  },
+  {
+    "AniListId": 2156,
+    "MyAnimeListId": 2156
+  },
+  {
+    "AniListId": 2230,
+    "MyAnimeListId": 2230
+  },
+  {
+    "AniListId": 2285,
+    "MyAnimeListId": 2285
+  },
+  {
+    "AniListId": 2397,
+    "MyAnimeListId": 2397
+  },
+  {
+    "AniListId": 2398,
+    "MyAnimeListId": 2398
+  },
+  {
+    "AniListId": 2545,
+    "MyAnimeListId": 2545
+  },
+  {
+    "AniListId": 2571,
+    "MyAnimeListId": 2571
+  },
+  {
+    "AniListId": 2596,
+    "MyAnimeListId": 2596
+  },
+  {
+    "AniListId": 2789,
+    "MyAnimeListId": 2789
+  },
+  {
+    "AniListId": 2799,
+    "MyAnimeListId": 2799
+  },
+  {
+    "AniListId": 2800,
+    "MyAnimeListId": 2800
+  },
+  {
+    "AniListId": 2813,
+    "MyAnimeListId": 2813
+  },
+  {
+    "AniListId": 2889,
+    "MyAnimeListId": 2889
+  },
+  {
+    "AniListId": 2961,
+    "MyAnimeListId": 2961
+  },
+  {
+    "AniListId": 2962,
+    "MyAnimeListId": 2962
+  },
+  {
+    "AniListId": 2994,
+    "MyAnimeListId": 2994
+  },
+  {
+    "AniListId": 3089,
+    "MyAnimeListId": 3089
+  },
+  {
+    "AniListId": 3101,
+    "MyAnimeListId": 3101
+  },
+  {
+    "AniListId": 3222,
+    "MyAnimeListId": 3222
+  },
+  {
+    "AniListId": 3223,
+    "MyAnimeListId": 3223
+  },
+  {
+    "AniListId": 3349,
+    "MyAnimeListId": 3349
+  },
+  {
+    "AniListId": 3457,
+    "MyAnimeListId": 3457
+  },
+  {
+    "AniListId": 3576,
+    "MyAnimeListId": 3576
+  },
+  {
+    "AniListId": 3588,
+    "MyAnimeListId": 3588
+  },
+  {
+    "AniListId": 3772,
+    "MyAnimeListId": 3772
+  },
+  {
+    "AniListId": 3965,
+    "MyAnimeListId": 3965
+  },
+  {
+    "AniListId": 3972,
+    "MyAnimeListId": 3972
+  },
+  {
+    "AniListId": 4026,
+    "MyAnimeListId": 4026
+  },
+  {
+    "AniListId": 4028,
+    "MyAnimeListId": 4028
+  },
+  {
+    "AniListId": 4375,
+    "MyAnimeListId": 4375
+  },
+  {
+    "AniListId": 4672,
+    "MyAnimeListId": 4672
+  },
+  {
+    "AniListId": 4752,
+    "MyAnimeListId": 4752
+  },
+  {
+    "AniListId": 4970,
+    "MyAnimeListId": 4970
+  },
+  {
+    "AniListId": 5114,
+    "MyAnimeListId": 5114
+  },
+  {
+    "AniListId": 5231,
+    "MyAnimeListId": 5231
+  },
+  {
+    "AniListId": 5233,
+    "MyAnimeListId": 5233
+  },
+  {
+    "AniListId": 5337,
+    "MyAnimeListId": 5337
+  },
+  {
+    "AniListId": 5962,
+    "MyAnimeListId": 5962
+  },
+  {
+    "AniListId": 6918,
+    "MyAnimeListId": 6918
+  },
+  {
+    "AniListId": 6919,
+    "MyAnimeListId": 6919
+  },
+  {
+    "AniListId": 7334,
+    "MyAnimeListId": 7334
+  },
+  {
+    "AniListId": 7711,
+    "MyAnimeListId": 7711
+  },
+  {
+    "AniListId": 8220,
+    "MyAnimeListId": 8220
+  },
+  {
+    "AniListId": 8410,
+    "MyAnimeListId": 8410
+  },
+  {
+    "AniListId": 9135,
+    "MyAnimeListId": 9135
+  },
+  {
+    "AniListId": 9253,
+    "MyAnimeListId": 9253
+  },
+  {
+    "AniListId": 10015,
+    "MyAnimeListId": 10015
+  },
+  {
+    "AniListId": 10330,
+    "MyAnimeListId": 10330
+  },
+  {
+    "AniListId": 10370,
+    "MyAnimeListId": 10370
+  },
+  {
+    "AniListId": 11617,
+    "MyAnimeListId": 11617
+  },
+  {
+    "AniListId": 13185,
+    "MyAnimeListId": 13185
+  },
+  {
+    "AniListId": 16664,
+    "MyAnimeListId": 16664
+  },
+  {
+    "AniListId": 16742,
+    "MyAnimeListId": 16742
+  },
+  {
+    "AniListId": 19157,
+    "MyAnimeListId": 19157
+  },
+  {
+    "AniListId": 19195,
+    "MyAnimeListId": 19195
+  },
+  {
+    "AniListId": 21175,
+    "MyAnimeListId": 30694
+  },
+  {
+    "AniListId": 21459,
+    "MyAnimeListId": 31964
+  },
+  {
+    "AniListId": 21464,
+    "MyAnimeListId": 31853
+  },
+  {
+    "AniListId": 21577,
+    "MyAnimeListId": 32491
+  },
+  {
+    "AniListId": 21856,
+    "MyAnimeListId": 33486
+  },
+  {
+    "AniListId": 98314,
+    "MyAnimeListId": 34933
+  },
+  {
+    "AniListId": 99088,
+    "MyAnimeListId": 35737
+  },
+  {
+    "AniListId": 100166,
+    "MyAnimeListId": 36456
+  },
+  {
+    "AniListId": 100749,
+    "MyAnimeListId": 36936
+  },
+  {
+    "AniListId": 100876,
+    "MyAnimeListId": 37086
+  },
+  {
+    "AniListId": 103303,
+    "MyAnimeListId": 62856
+  },
+  {
+    "AniListId": 108815,
+    "MyAnimeListId": 25457
+  },
+  {
+    "AniListId": 111314,
+    "MyAnimeListId": 40333
+  },
+  {
+    "AniListId": 112153,
+    "MyAnimeListId": 40351
+  },
+  {
+    "AniListId": 120377,
+    "MyAnimeListId": 42310
+  },
+  {
+    "AniListId": 127399,
+    "MyAnimeListId": 44942
+  },
+  {
+    "AniListId": 131680,
+    "MyAnimeListId": 48585
+  },
+  {
+    "AniListId": 133898,
+    "MyAnimeListId": 48903
+  },
+  {
+    "AniListId": 135643,
+    "MyAnimeListId": 49210
+  },
+  {
+    "AniListId": 135806,
+    "MyAnimeListId": 49220
+  },
+  {
+    "AniListId": 136149,
+    "MyAnimeListId": 49303
+  },
+  {
+    "AniListId": 138056,
+    "MyAnimeListId": 49618
+  },
+  {
+    "AniListId": 140002,
+    "MyAnimeListId": 50012
+  },
+  {
+    "AniListId": 141351,
+    "MyAnimeListId": 50339
+  },
+  {
+    "AniListId": 144677,
+    "MyAnimeListId": 50953
+  },
+  {
+    "AniListId": 147103,
+    "MyAnimeListId": 51552
+  },
+  {
+    "AniListId": 148080,
+    "MyAnimeListId": 58449
+  },
+  {
+    "AniListId": 153906,
+    "MyAnimeListId": 51347
+  },
+  {
+    "AniListId": 154965,
+    "MyAnimeListId": 53126
+  },
+  {
+    "AniListId": 162147,
+    "MyAnimeListId": 54633
+  },
+  {
+    "AniListId": 163138,
+    "MyAnimeListId": 54851
+  },
+  {
+    "AniListId": 166710,
+    "MyAnimeListId": 55848
+  },
+  {
+    "AniListId": 167336,
+    "MyAnimeListId": 56038
+  },
+  {
+    "AniListId": 167486,
+    "MyAnimeListId": 55889
+  },
+  {
+    "AniListId": 169441,
+    "MyAnimeListId": 56701
+  },
+  {
+    "AniListId": 171627,
+    "MyAnimeListId": 57555
+  },
+  {
+    "AniListId": 176287,
+    "MyAnimeListId": 58510
+  },
+  {
+    "AniListId": 177887,
+    "MyAnimeListId": 59005
+  },
+  {
+    "AniListId": 178533,
+    "MyAnimeListId": 59145
+  },
+  {
+    "AniListId": 185731,
+    "MyAnimeListId": 60564
+  },
+  {
+    "AniListId": 186497,
+    "MyAnimeListId": 60852
+  },
+  {
+    "AniListId": 192002,
+    "MyAnimeListId": 61595
+  },
+  {
+    "AniListId": 201903,
+    "MyAnimeListId": 62896
+  },
+  {
+    "AniListId": 204949,
+    "MyAnimeListId": 62518
+  },
+  {
+    "AniListId": 208352,
+    "MyAnimeListId": 63572
+  },
+  {
+    "AniListId": 211308,
+    "MyAnimeListId": 64012
+  },
+  {
+    "LastUpdated": 1798294347
+  }
+]
