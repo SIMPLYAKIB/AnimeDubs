@@ -276,6 +276,10 @@
     "MyAnimeListId": 2800
   },
   {
+    "AniListId": 2814,
+    "MyAnimeListId": 2814
+  },
+  {
     "AniListId": 2817,
     "MyAnimeListId": 2817
   },
@@ -1204,6 +1208,6 @@
     "MyAnimeListId": 54594
   },
   {
-    "LastUpdated": 1798294347
+    "LastUpdated": 1798504284
   }
 ]
