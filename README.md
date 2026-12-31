@@ -7,10 +7,6 @@ An automated anime dub availability JSON dataset maintained by **SIMPLYAKIB**, s
 1. [SIMPLYAKIB/AnimeMappings](https://github.com/SIMPLYAKIB/AnimeMappings)
 2. [Joelis57/MyDubList](https://github.com/Joelis57/MyDubList)
 3. [MAL-Dubs/MAL-Dubs](https://github.com/MAL-Dubs/MAL-Dubs)
-4. [Leviatarius/MAL-Doblajes-Latinos](https://github.com/Leviatarius/MAL-Doblajes-Latinos)
-5. [Funami580/MAL-GerDubs](https://github.com/Funami580/MAL-GerDubs)
-6. [qt-kaneko/MALibria](https://github.com/qt-kaneko/MALibria)
-7. [notwindstone/MALToAnything](https://github.com/notwindstone/MALToAnything)
 
 ## What It Gives You
 
@@ -46,12 +42,12 @@ console.log(Show)
 }
 ```
 
-### 3. Russian
+### 3. English (Partial)
 
 ```json
 {
-  "AniListId": 101922,
-  "MyAnimeListId": 38000
+  "AniListId": 1604,
+  "MyAnimeListId": 1604
 }
 ```
 

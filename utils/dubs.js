@@ -2,50 +2,22 @@ import Fs from 'fs'
 import Path from 'path'
 
 export const DataDir = './data'
+export const PartialDir = Path.join(DataDir, 'partial')
 export const TracksPath = Path.join(DataDir, 'tracks.json')
 
 export const MappingsUrl = 'https://raw.githubusercontent.com/SIMPLYAKIB/AnimeMappings/refs/heads/main/data/mappings.json'
 
-const MyDubListBase = 'https://raw.githubusercontent.com/Joelis57/MyDubList/main/dubs/confidence/low'
+const MyDubListCountsListUrl = 'https://api.github.com/repos/Joelis57/MyDubList/contents/dubs/counts'
+const MyDubListCountsBase = 'https://raw.githubusercontent.com/Joelis57/MyDubList/main/dubs/counts'
 
-// Ordered by global anime dub popularity (most popular first).
-// Japanese is intentionally excluded because it is original audio, not a dub.
-export const Languages = [
-    { Key: 'english', Name: 'English' },
-    { Key: 'spanish', Name: 'Spanish' },
-    { Key: 'hindi', Name: 'Hindi' },
-    { Key: 'portuguese', Name: 'Portuguese' },
-    { Key: 'french', Name: 'French' },
-    { Key: 'german', Name: 'German' },
-    { Key: 'italian', Name: 'Italian' },
-    { Key: 'russian', Name: 'Russian' },
-    { Key: 'arabic', Name: 'Arabic' },
-    { Key: 'chinese', Name: 'Chinese' },
-    { Key: 'korean', Name: 'Korean' },
-    { Key: 'indonesian', Name: 'Indonesian' },
-    { Key: 'thai', Name: 'Thai' },
-    { Key: 'tagalog', Name: 'Tagalog' },
-    { Key: 'polish', Name: 'Polish' },
-    { Key: 'turkish', Name: 'Turkish' },
-    { Key: 'vietnamese', Name: 'Vietnamese' },
-    { Key: 'hungarian', Name: 'Hungarian' },
-    { Key: 'hebrew', Name: 'Hebrew' },
-    { Key: 'dutch', Name: 'Dutch' },
-    { Key: 'swedish', Name: 'Swedish' },
-    { Key: 'norwegian', Name: 'Norwegian' },
-    { Key: 'danish', Name: 'Danish' },
-    { Key: 'finnish', Name: 'Finnish' },
-    { Key: 'catalan', Name: 'Catalan' }
-]
+// Japanese is original audio (not a dub). Empty languages (like Lithuanian) are skipped automatically.
+const ExcludedLanguages = new Set(['japanese'])
 
 export const Sources = {
     Mappings: MappingsUrl,
-    MyDubList: LangKey => `${MyDubListBase}/dubbed_${LangKey}.json`,
-    MalDubs: 'https://raw.githubusercontent.com/MAL-Dubs/MAL-Dubs/main/data/dubInfo.json',
-    MalLatinoDubs: 'https://raw.githubusercontent.com/Leviatarius/MAL-Doblajes-Latinos/main/data/dubInfo.json',
-    MalGerDubs: 'https://raw.githubusercontent.com/Funami580/MAL-GerDubs/main/data/dubInfo.json',
-    Malibria: 'https://raw.githubusercontent.com/qt-kaneko/MALibria/db/mapped.json',
-    MalToAnilibria: 'https://raw.githubusercontent.com/notwindstone/MALToAnything/main/anilibria/anilibria-mapped.json'
+    MyDubListList: MyDubListCountsListUrl,
+    MyDubListCounts: LangKey => `${MyDubListCountsBase}/dubbed_${LangKey}.json`,
+    MalDubs: 'https://raw.githubusercontent.com/MAL-Dubs/MAL-Dubs/main/data/dubInfo.json'
 }
 
 function NowUnixSeconds() {
@@ -56,6 +28,39 @@ export function ToPositiveInt(Value) {
     if (Value === null || Value === undefined || Value === '') return null
     const Num = Number(Value)
     return Number.isInteger(Num) && Num > 0 ? Num : null
+}
+
+export function FormatLanguageName(LangKey) {
+    return String(LangKey)
+        .split(/[-_\s]+/)
+        .filter(Boolean)
+        .map(Part => Part.charAt(0).toUpperCase() + Part.slice(1).toLowerCase())
+        .join('')
+}
+
+/**
+ * Dynamically extracts language keys from MyDubList's dubbed_<lang>.json file list.
+ */
+export function ParseLanguagesFromDirectory(Items) {
+    if (!Array.isArray(Items)) return []
+
+    const Seen = new Set()
+    const Discovered = []
+
+    for (const Item of Items) {
+        if (!Item || typeof Item.name !== 'string') continue
+        const Match = Item.name.match(/^dubbed_([a-z0-9_-]+)\.json$/i)
+        if (!Match) continue
+
+        const Key = Match[1].toLowerCase()
+        if (ExcludedLanguages.has(Key) || Seen.has(Key)) continue
+
+        Seen.add(Key)
+        Discovered.push({ Key, Name: FormatLanguageName(Key) })
+    }
+
+    Discovered.sort((A, B) => A.Key.localeCompare(B.Key))
+    return Discovered
 }
 
 /**
@@ -185,6 +190,27 @@ export function SyncEntriesWithMappings(Entries, Lookup, PreviousEntries = []) {
 }
 
 /**
+ * Removes any entry that exists in PartialEntries so partial IDs live only in data/partial/.
+ */
+export function ExcludePartialEntries(FullEntries, PartialEntries) {
+    if (!PartialEntries.length) return FullEntries
+
+    const PartialMals = new Set()
+    const PartialAniLists = new Set()
+
+    for (const Entry of PartialEntries) {
+        if (Entry.MyAnimeListId !== null) PartialMals.add(Entry.MyAnimeListId)
+        if (Entry.AniListId !== null) PartialAniLists.add(Entry.AniListId)
+    }
+
+    return FullEntries.filter(Entry => {
+        if (Entry.MyAnimeListId !== null && PartialMals.has(Entry.MyAnimeListId)) return false
+        if (Entry.AniListId !== null && PartialAniLists.has(Entry.AniListId)) return false
+        return true
+    })
+}
+
+/**
  * Compares cached previous entries and fresh entries one-by-one.
  * Pass 1 matches identical pairs; Pass 2 matches updated entries by
  * MyAnimeListId or AniListId so ID updates are counted as Updated.
@@ -262,33 +288,41 @@ export function DiffEntries(FreshEntries, PreviousEntries) {
     }
 }
 
-export function ExtractMalIdsFromMyDubList(Data) {
+export function ExtractMalIdsFromMyDubListCounts(Data) {
+    if (!Data || typeof Data !== 'object' || Array.isArray(Data)) return []
+    const Ids = []
+    for (const [Key, Count] of Object.entries(Data)) {
+        if (!/^\d+$/.test(Key)) continue
+        if (typeof Count !== 'number' || !Number.isFinite(Count) || Count <= 0) continue
+        const MalId = ToPositiveInt(Key)
+        if (MalId !== null) Ids.push(MalId)
+    }
+    return Ids
+}
+
+export function ExtractPartialMalIdsFromMyDubList(Data) {
+    if (!Data || typeof Data !== 'object' || !Array.isArray(Data.partial)) return []
+    return Data.partial.map(ToPositiveInt).filter(Id => Id !== null)
+}
+
+export function ExtractMalIdsFromMalDubInfo(Data) {
     if (!Data || typeof Data !== 'object' || !Array.isArray(Data.dubbed)) return []
     return Data.dubbed.map(ToPositiveInt).filter(Id => Id !== null)
 }
 
-export function ExtractMalIdsFromMalDubInfo(Data) {
-    if (!Data || typeof Data !== 'object') return []
-    const Ids = []
-    if (Array.isArray(Data.dubbed)) Ids.push(...Data.dubbed)
-    if (Array.isArray(Data.incomplete)) Ids.push(...Data.incomplete)
-    return Ids.map(ToPositiveInt).filter(Id => Id !== null)
-}
-
-export function ExtractMalIdsFromMalibria(Data) {
-    if (!Array.isArray(Data)) return []
-    return Data.map(Item => ToPositiveInt(Item?.myanimelist_id)).filter(Id => Id !== null)
-}
-
-export function ExtractMalIdsFromMalToAnilibria(Data) {
-    if (!Array.isArray(Data)) return []
-    return Data.map(Item => ToPositiveInt(Item?.idMal)).filter(Id => Id !== null)
+export function ExtractIncompleteMalIdsFromMalDubInfo(Data) {
+    if (!Data || typeof Data !== 'object' || !Array.isArray(Data.incomplete)) return []
+    return Data.incomplete.map(ToPositiveInt).filter(Id => Id !== null)
 }
 
 export function BuildTracksSummary(LanguageResults) {
-    const Tracks = {}
+    const Sorted = [...LanguageResults].sort((A, B) => {
+        if (B.Entries.length !== A.Entries.length) return B.Entries.length - A.Entries.length
+        return A.Lang.Name.localeCompare(B.Lang.Name)
+    })
 
-    for (const { Lang, Entries } of LanguageResults) {
+    const Tracks = {}
+    for (const { Lang, Entries } of Sorted) {
         Tracks[Lang.Name] = Entries.length
     }
 
@@ -332,42 +366,46 @@ async function FetchJson(Label, Url, { Required = false } = {}) {
     }
 }
 
-export async function RunDubsWorker() {
-    Fs.mkdirSync(DataDir, { recursive: true })
+function BuildFinalEntries(RawMalIds, Lookup, PreviousEntries) {
+    const MappedEntries = RawMalIds
+        .map(MalId => MapToEntry({ MalId }, Lookup))
+        .filter(Boolean)
 
-    console.log('Downloading SIMPLYAKIB/AnimeMappings and dub sources...')
+    // Final end-of-process ID sync against the latest SIMPLYAKIB/AnimeMappings
+    // so any AniListId or MyAnimeListId updates apply without creating duplicates.
+    const SyncedEntries = SyncEntriesWithMappings(MappedEntries, Lookup, PreviousEntries)
+    return DedupeAndSort(SyncedEntries)
+}
+
+export async function RunDubsWorker() {
+    console.log('Downloading SIMPLYAKIB/AnimeMappings, MyDubList language list, and MAL-Dubs...')
 
     const [
         MappingsData,
-        MalDubsData,
-        MalLatinoData,
-        MalGerDubsData,
-        MalibriaData,
-        MalToAnilibriaData,
-        ...MyDubListData
+        MyDubListDirectory,
+        MalDubsData
     ] = await Promise.all([
         FetchJson('SIMPLYAKIB/AnimeMappings', Sources.Mappings, { Required: true }),
-        FetchJson('MAL-Dubs (English)', Sources.MalDubs),
-        FetchJson('MAL-Doblajes-Latinos (Spanish)', Sources.MalLatinoDubs),
-        FetchJson('MAL-GerDubs (German)', Sources.MalGerDubs),
-        FetchJson('MALibria (Russian)', Sources.Malibria),
-        FetchJson('MALToAnything AniLibria (Russian)', Sources.MalToAnilibria),
-        ...Languages.map(Lang => FetchJson(`MyDubList (${Lang.Name})`, Sources.MyDubList(Lang.Key)))
+        FetchJson('MyDubList language directory', Sources.MyDubListList, { Required: true }),
+        FetchJson('MAL-Dubs (English)', Sources.MalDubs)
     ])
+
+    const Languages = ParseLanguagesFromDirectory(MyDubListDirectory)
+    if (!Languages.some(Lang => Lang.Key === 'english')) {
+        Languages.unshift({ Key: 'english', Name: 'English' })
+    }
+
+    const MyDubListCountsData = await Promise.all(
+        Languages.map(Lang => FetchJson(`MyDubList counts (${Lang.Name})`, Sources.MyDubListCounts(Lang.Key)))
+    )
 
     const Lookup = BuildMappingsLookup(MappingsData)
     console.log(`Loaded mappings lookup (${Lookup.ByMal.size} MAL IDs, ${Lookup.ByAniList.size} AniList IDs).`)
+    console.log(`Discovered ${Languages.length} dynamic language(s) from MyDubList.`)
 
-    // Collect MAL IDs per language from all conflict-free sources
-    const ExtraMalIdsByLang = {
-        English: ExtractMalIdsFromMalDubInfo(MalDubsData),
-        Spanish: ExtractMalIdsFromMalDubInfo(MalLatinoData),
-        German: ExtractMalIdsFromMalDubInfo(MalGerDubsData),
-        Russian: [
-            ...ExtractMalIdsFromMalibria(MalibriaData),
-            ...ExtractMalIdsFromMalToAnilibria(MalToAnilibriaData)
-        ]
-    }
+    // MAL-Dubs is strictly English only (dubbed -> main, incomplete -> partial).
+    const MalDubsFullIds = ExtractMalIdsFromMalDubInfo(MalDubsData)
+    const MalDubsIncompleteIds = ExtractIncompleteMalIdsFromMalDubInfo(MalDubsData)
 
     const UpdatedFiles = []
     const LanguageResults = []
@@ -381,42 +419,81 @@ export async function RunDubsWorker() {
     // Nothing on disk is modified until every language succeeds.
     for (let I = 0; I < Languages.length; I++) {
         const Lang = Languages[I]
-        const FilePath = Path.join(DataDir, `${Lang.Key}.json`)
-        const PreviousEntries = ReadExistingLanguageEntries(FilePath)
-        const FileMissing = !Fs.existsSync(FilePath)
+        const IsEnglish = Lang.Key === 'english'
 
-        if (MyDubListData[I] === null && !FileMissing) {
-            console.warn(`Warning: Skipping ${Lang.Key}.json update because MyDubList failed to download.`)
-            LanguageResults.push({ Lang, Entries: PreviousEntries })
+        const FullFilePath = Path.join(DataDir, `${Lang.Key}.json`)
+        const FullPreviousEntries = ReadExistingLanguageEntries(FullFilePath)
+        const FullFileMissing = !Fs.existsSync(FullFilePath)
+
+        const PartialFilePath = Path.join(PartialDir, `${Lang.Key}.json`)
+        const PartialPreviousEntries = ReadExistingLanguageEntries(PartialFilePath)
+        const PartialFileMissing = !Fs.existsSync(PartialFilePath)
+
+        const MyDubListMissing = MyDubListCountsData[I] === null
+        const MalDubsMissingForEnglish = IsEnglish && MalDubsData === null
+
+        if ((MyDubListMissing && !FullFileMissing) || MalDubsMissingForEnglish) {
+            console.warn(`Warning: Skipping ${Lang.Key}.json update because a source failed to download.`)
+            if (!FullFileMissing) {
+                LanguageResults.push({ Lang, Entries: FullPreviousEntries })
+            }
             continue
         }
 
-        const RawMalIds = [
-            ...ExtractMalIdsFromMyDubList(MyDubListData[I]),
-            ...(ExtraMalIdsByLang[Lang.Name] || [])
+        const RawPartialMalIds = [
+            ...ExtractPartialMalIdsFromMyDubList(MyDubListCountsData[I]),
+            ...(IsEnglish ? MalDubsIncompleteIds : [])
         ]
 
-        const MappedEntries = RawMalIds
-            .map(MalId => MapToEntry({ MalId }, Lookup))
-            .filter(Boolean)
+        const RawFullMalIds = [
+            ...ExtractMalIdsFromMyDubListCounts(MyDubListCountsData[I]),
+            ...(IsEnglish ? MalDubsFullIds : [])
+        ]
 
-        // Final end-of-process ID sync against the latest SIMPLYAKIB/AnimeMappings
-        // so any AniListId or MyAnimeListId updates apply without creating duplicates.
-        const SyncedEntries = SyncEntriesWithMappings(MappedEntries, Lookup, PreviousEntries)
-        const FreshEntries = DedupeAndSort(SyncedEntries)
-        const Diff = DiffEntries(FreshEntries, PreviousEntries)
+        const PartialEntries = BuildFinalEntries(RawPartialMalIds, Lookup, PartialPreviousEntries)
+        const AllFullEntries = BuildFinalEntries(RawFullMalIds, Lookup, FullPreviousEntries)
+        // Partial / incomplete IDs belong ONLY in data/partial/<lang>.json.
+        const FullEntries = ExcludePartialEntries(AllFullEntries, PartialEntries)
 
-        if (Diff.Changed || FileMissing) {
-            const Output = [...Diff.Entries, { LastUpdated: Timestamp }]
-            const Content = JSON.stringify(Output, null, 2)
-            PendingWrites.push({ Lang, FilePath, Content, Diff })
-            UpdatedFiles.push(`${Lang.Key}.json`)
-            TotalAdded += Diff.Added
-            TotalUpdated += Diff.Updated
-            TotalRemoved += Diff.Removed
+        // Write partial file only when it has entries (or already exists on disk).
+        if (PartialEntries.length > 0 || !PartialFileMissing) {
+            const PartialDiff = DiffEntries(PartialEntries, PartialPreviousEntries)
+            if (PartialDiff.Changed || PartialFileMissing) {
+                const PartialOutput = [...PartialDiff.Entries, { LastUpdated: Timestamp }]
+                PendingWrites.push({
+                    Label: `data/partial/${Lang.Key}.json`,
+                    FilePath: PartialFilePath,
+                    Dir: PartialDir,
+                    Content: JSON.stringify(PartialOutput, null, 2),
+                    Diff: PartialDiff
+                })
+                UpdatedFiles.push(`partial/${Lang.Key}.json`)
+                TotalAdded += PartialDiff.Added
+                TotalUpdated += PartialDiff.Updated
+                TotalRemoved += PartialDiff.Removed
+            }
         }
 
-        LanguageResults.push({ Lang, Entries: Diff.Entries })
+        // Write main language file only when it has entries (or already exists on disk).
+        if (FullEntries.length > 0 || !FullFileMissing) {
+            const FullDiff = DiffEntries(FullEntries, FullPreviousEntries)
+            if (FullDiff.Changed || FullFileMissing) {
+                const FullOutput = [...FullDiff.Entries, { LastUpdated: Timestamp }]
+                PendingWrites.push({
+                    Label: `data/${Lang.Key}.json`,
+                    FilePath: FullFilePath,
+                    Dir: DataDir,
+                    Content: JSON.stringify(FullOutput, null, 2),
+                    Diff: FullDiff
+                })
+                UpdatedFiles.push(`${Lang.Key}.json`)
+                TotalAdded += FullDiff.Added
+                TotalUpdated += FullDiff.Updated
+                TotalRemoved += FullDiff.Removed
+            }
+
+            LanguageResults.push({ Lang, Entries: FullDiff.Entries })
+        }
     }
 
     const Tracks = BuildTracksSummary(LanguageResults)
@@ -427,11 +504,13 @@ export async function RunDubsWorker() {
 
     // Final write step: overwrite each changed file once at the very end.
     for (const Item of PendingWrites) {
+        Fs.mkdirSync(Item.Dir, { recursive: true })
         Fs.writeFileSync(Item.FilePath, Item.Content)
-        console.log(`Updated data/${Item.Lang.Key}.json (${Item.Diff.Entries.length} entries | +${Item.Diff.Added} ~${Item.Diff.Updated} -${Item.Diff.Removed})`)
+        console.log(`Updated ${Item.Label} (${Item.Diff.Entries.length} entries | +${Item.Diff.Added} ~${Item.Diff.Updated} -${Item.Diff.Removed})`)
     }
 
     if (TracksChanged) {
+        Fs.mkdirSync(DataDir, { recursive: true })
         Fs.writeFileSync(TracksPath, TracksContent)
         console.log(`Updated data/tracks.json (${Object.keys(Tracks).length} languages).`)
     }
