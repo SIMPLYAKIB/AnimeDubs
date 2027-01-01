@@ -12584,6 +12584,14 @@
     "MyAnimeListId": 62277
   },
   {
+    "AniListId": 197619,
+    "MyAnimeListId": 62311
+  },
+  {
+    "AniListId": 197620,
+    "MyAnimeListId": 65066
+  },
+  {
     "AniListId": 198113,
     "MyAnimeListId": 62391
   },
@@ -13236,6 +13244,6 @@
     "MyAnimeListId": 62359
   },
   {
-    "LastUpdated": 1798483148
+    "LastUpdated": 1798762556
   }
 ]
